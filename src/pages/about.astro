@@ -1,0 +1,20 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import TagList from "../components/tag-list.astro";
+import { PROFILE } from "../data/profile";
+import BaseLayout from "../layouts/base-layout.astro";
+---
+
+<BaseLayout title="About">
+  <PageHeading title="About" description={PROFILE.role} />
+  <div class="space-y-10">
+    <section>
+      <h2 class="mb-3 text-lg font-bold text-neutral-100">Interests</h2>
+      <p>{PROFILE.bio}</p>
+    </section>
+    <section>
+      <h2 class="mb-3 text-lg font-bold text-neutral-100">Skills</h2>
+      <TagList tags={PROFILE.skills} />
+    </section>
+  </div>
+</BaseLayout>

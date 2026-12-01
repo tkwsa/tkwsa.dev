@@ -1,0 +1,23 @@
+---
+import type { Project } from "../data/projects";
+import GithubIcon from "./github-icon.astro";
+
+type Props = {
+  project: Project;
+};
+
+const { project } = Astro.props;
+---
+
+<a
+  href={project.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="block rounded-lg border border-neutral-800 p-4 transition-colors hover:border-neutral-600"
+>
+  <p class="flex items-center gap-2 font-semibold text-neutral-100">
+    <GithubIcon />
+    {project.name}
+  </p>
+  <p class="mt-1 text-sm text-neutral-400">{project.description}</p>
+</a>

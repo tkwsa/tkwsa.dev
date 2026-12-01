@@ -1,4 +1,7 @@
 ---
+import "../styles/global.css";
+import SiteFooter from "../components/site-footer.astro";
+import SiteHeader from "../components/site-header.astro";
 import { PROFILE } from "../data/profile";
 
 type Props = {
@@ -6,10 +9,16 @@ type Props = {
   description?: string;
   /** 404 など検索エンジンに載せないページで true にする */
   noindex?: boolean;
+  ogType?: "website" | "article";
 };
 
-const { title, description = PROFILE.bio, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${PROFILE.name}` : PROFILE.name;
+const {
+  title,
+  description = PROFILE.bio,
+  noindex = false,
+  ogType = "website",
+} = Astro.props;
+const pageTitle = title ? `${title} | tkwsa.dev` : "tkwsa.dev";
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -19,75 +28,36 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {noindex ? (
-      <meta name="robots" content="noindex" />
-    ) : (
-      <>
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
-      </>
-    )}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="tkwsa.dev"
+      href="/rss.xml"
+    />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:url" content={canonicalUrl} />
+        </>
+      )
+    }
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
   </head>
-  <body>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <small>&copy; {new Date().getFullYear()} {PROFILE.name}</small>
-    </footer>
+  <body class="bg-neutral-950 font-sans text-neutral-300 antialiased">
+    <div class="mx-auto max-w-3xl px-5 py-8">
+      <SiteHeader />
+      <main class="mt-12">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
   </body>
 </html>
-
-<style is:global>
-  :root {
-    color-scheme: light dark;
-    --fg: #1f2937;
-    --muted: #6b7280;
-    --bg: #ffffff;
-    --accent: #2563eb;
-    --border: #e5e7eb;
-    font-family:
-      system-ui,
-      -apple-system,
-      "Hiragino Sans",
-      "Noto Sans JP",
-      sans-serif;
-    line-height: 1.7;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fg: #e5e7eb;
-      --muted: #9ca3af;
-      --bg: #111827;
-      --accent: #60a5fa;
-      --border: #374151;
-    }
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0 auto;
-    max-width: 42rem;
-    padding: 3rem 1.25rem;
-    color: var(--fg);
-    background: var(--bg);
-  }
-
-  a {
-    color: var(--accent);
-  }
-
-  footer {
-    margin-top: 4rem;
-    color: var(--muted);
-  }
-</style>
