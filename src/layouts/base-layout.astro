@@ -4,9 +4,11 @@ import { PROFILE } from "../data/profile";
 type Props = {
   title?: string;
   description?: string;
+  /** 404 など検索エンジンに載せないページで true にする */
+  noindex?: boolean;
 };
 
-const { title, description = PROFILE.bio } = Astro.props;
+const { title, description = PROFILE.bio, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${PROFILE.name}` : PROFILE.name;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -17,12 +19,18 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </>
+    )}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
   </head>
   <body>
