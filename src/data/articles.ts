@@ -1,4 +1,4 @@
-export type ArticlePlatform = "Zenn" | "DEV Community" | "Speaker Deck";
+export type ArticlePlatform = "Zenn" | "DEV Community";
 
 export type Article = {
   title: string;
