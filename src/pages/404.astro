@@ -1,8 +1,9 @@
 ---
+import PageHeading from "../components/page-heading.astro";
 import BaseLayout from "../layouts/base-layout.astro";
 ---
 
 <BaseLayout title="404" noindex>
-  <h1>404</h1>
-  <p>ページが見つかりませんでした。<a href="/">トップへ戻る</a></p>
+  <PageHeading title="404" description="ページが見つかりませんでした。" />
+  <a href="/" class="text-neutral-400 hover:text-neutral-100">&larr; Home</a>
 </BaseLayout>
