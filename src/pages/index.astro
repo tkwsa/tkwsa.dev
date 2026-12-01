@@ -1,0 +1,48 @@
+---
+import ArticleList from "../components/article-list.astro";
+import { getSortedArticles } from "../data/articles";
+import { PROFILE } from "../data/profile";
+import BaseLayout from "../layouts/base-layout.astro";
+
+const articles = getSortedArticles();
+---
+
+<BaseLayout>
+  <header>
+    <h1>{PROFILE.name}</h1>
+    <p>{PROFILE.bio}</p>
+    <ul class="links">
+      {
+        PROFILE.links.map((link) => (
+          <li>
+            <a href={link.url} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
+
+  <section aria-labelledby="articles-heading">
+    <h2 id="articles-heading">Articles</h2>
+    <ArticleList articles={articles} />
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0.25rem;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  section {
+    margin-top: 3rem;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import type { Article } from "../data/articles";
+
+type Props = {
+  articles: readonly Article[];
+};
+
+const { articles } = Astro.props;
+---
+
+{
+  articles.length === 0 ? (
+    <p class="empty">まだ記事はありません。</p>
+  ) : (
+    <ul>
+      {articles.map((article) => (
+        <li>
+          <time datetime={article.publishedAt}>{article.publishedAt}</time>
+          <a href={article.url} target="_blank" rel="noopener noreferrer">
+            {article.title}
+          </a>
+          <span class="platform">{article.platform}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  time,
+  .platform,
+  .empty {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+</style>
