@@ -4,17 +4,25 @@ export type Article = CollectionEntry<"articles"> & { publishedAt: Date };
 export type Note = CollectionEntry<"notes">;
 
 /** Zenn の published_at（JST）を Date にする */
-const parsePublishedAt = (value: string): Date => {
-  const [date, time = "00:00"] = value.split(" ");
-  return new Date(`${date}T${time}:00+09:00`);
+const parsePublishedAt = (id: string, value: string | Date): Date => {
+  // YAML が Date にした日付だけの値は UTC 0:00 なので、年月日を取り出して JST 0:00 に組み直す
+  const text =
+    typeof value === "string" ? value : value.toISOString().slice(0, 10);
+  const [date, time = "00:00"] = text.split(" ");
+  const parsed = new Date(`${date}T${time}:00+09:00`);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new Error(`articles/${id}: published_at が不正な日付 (${text})`);
+  }
+  return parsed;
 };
 
-/** 公開済みかつ公開日のある記事を新しい順で返す */
+/**
+ * 公開済みの記事を新しい順で返す。
+ * Zenn の予約投稿に合わせ、published_at が未来の記事はビルド時点では出さない
+ */
 export const getPublishedArticles = async (): Promise<Article[]> => {
-  const entries = await getCollection(
-    "articles",
-    ({ data }) => data.published && data.published_at !== undefined,
-  );
+  const now = Date.now();
+  const entries = await getCollection("articles", ({ data }) => data.published);
   return entries
     .flatMap((entry) =>
       entry.data.published_at === undefined
@@ -22,10 +30,11 @@ export const getPublishedArticles = async (): Promise<Article[]> => {
         : [
             {
               ...entry,
-              publishedAt: parsePublishedAt(entry.data.published_at),
+              publishedAt: parsePublishedAt(entry.id, entry.data.published_at),
             },
           ],
     )
+    .filter((article) => article.publishedAt.getTime() <= now)
     .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
 };
 
