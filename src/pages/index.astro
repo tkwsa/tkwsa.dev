@@ -1,48 +1,57 @@
 ---
-import ArticleList from "../components/article-list.astro";
-import { getSortedArticles } from "../data/articles";
+import PostList from "../components/post-list.astro";
+import ProjectCard from "../components/project-card.astro";
+import TagList from "../components/tag-list.astro";
 import { PROFILE } from "../data/profile";
+import { PROJECTS } from "../data/projects";
 import BaseLayout from "../layouts/base-layout.astro";
+import { formatDate, getPublishedArticles } from "../lib/content";
 
-const articles = getSortedArticles();
+const LATEST_COUNT = 5;
+
+const latestArticles = (await getPublishedArticles())
+  .slice(0, LATEST_COUNT)
+  .map((article) => ({
+    href: `/blog/${article.id}/`,
+    title: article.data.title,
+    date: formatDate(article.publishedAt),
+    category: article.data.topics[0],
+  }));
 ---
 
 <BaseLayout>
-  <header>
-    <h1>{PROFILE.name}</h1>
-    <p>{PROFILE.bio}</p>
-    <ul class="links">
-      {
-        PROFILE.links.map((link) => (
-          <li>
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </header>
+  <section>
+    <p class="text-xs uppercase tracking-widest text-neutral-500">
+      Hello, world.
+    </p>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight text-neutral-100">
+      Hi, I'm {PROFILE.name}.
+    </h1>
+    <p class="mt-3 text-neutral-400">{PROFILE.role}</p>
+    <p class="mt-2 text-sm text-neutral-400">{PROFILE.bio}</p>
+    <div class="mt-4">
+      <TagList tags={PROFILE.skills} />
+    </div>
+  </section>
 
-  <section aria-labelledby="articles-heading">
-    <h2 id="articles-heading">Articles</h2>
-    <ArticleList articles={articles} />
+  <section class="mt-14" aria-labelledby="latest-articles">
+    <h2 id="latest-articles" class="text-xl font-bold text-neutral-100">
+      Latest articles
+    </h2>
+    <PostList items={latestArticles} emptyMessage="No articles yet." />
+    <p class="mt-2 text-sm">
+      <a href="/blog/" class="text-neutral-400 hover:text-neutral-100"
+        >All articles &rarr;</a
+      >
+    </p>
+  </section>
+
+  <section class="mt-14" aria-labelledby="projects">
+    <h2 id="projects" class="mb-4 text-xl font-bold text-neutral-100">
+      Projects
+    </h2>
+    <div class="grid gap-3 sm:grid-cols-2">
+      {PROJECTS.map((project) => <ProjectCard project={project} />)}
+    </div>
   </section>
 </BaseLayout>
-
-<style>
-  h1 {
-    margin-bottom: 0.25rem;
-  }
-
-  .links {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-    padding: 0;
-  }
-
-  section {
-    margin-top: 3rem;
-  }
-</style>

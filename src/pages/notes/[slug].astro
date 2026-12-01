@@ -1,0 +1,31 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import PostLayout from "../../layouts/post-layout.astro";
+import { formatDate, getPublishedNotes, type Note } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const notes = await getPublishedNotes();
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = {
+  note: Note;
+};
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<PostLayout
+  title={note.data.title}
+  date={formatDate(note.data.date)}
+  tags={note.data.tags}
+  backHref="/notes/"
+  backLabel="Notes"
+>
+  <Content />
+</PostLayout>

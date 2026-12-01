@@ -5,12 +5,16 @@ export type SocialLink = {
 
 export type Profile = {
   name: string;
+  role: string;
   bio: string;
-  links: readonly SocialLink[];
+  skills: readonly string[];
+  github: SocialLink;
 };
 
 export const PROFILE: Profile = {
   name: "tkwsa",
-  bio: "Software engineer.",
-  links: [{ label: "GitHub", url: "https://github.com/tkwsa" }],
+  role: "Software Engineer / Site Reliability Engineer",
+  bio: "Interested in reliability, platform engineering, developer experience, and AI automation.",
+  skills: ["GCP", "SRE", "AI Agents", "Astro"],
+  github: { label: "GitHub", url: "https://github.com/tkwsa" },
 };
