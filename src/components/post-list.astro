@@ -1,0 +1,38 @@
+---
+export type PostListItem = {
+  href: string;
+  title: string;
+  date: string;
+  category?: string | undefined;
+};
+
+type Props = {
+  items: readonly PostListItem[];
+  emptyMessage: string;
+};
+
+const { items, emptyMessage } = Astro.props;
+---
+
+{
+  items.length === 0 ? (
+    <p class="text-sm text-neutral-500">{emptyMessage}</p>
+  ) : (
+    <ul class="divide-y divide-neutral-800">
+      {items.map((item) => (
+        <li class="py-5">
+          <p class="text-sm text-neutral-500">
+            {item.date}
+            {item.category && ` · ${item.category}`}
+          </p>
+          <a
+            href={item.href}
+            class="mt-1 block font-semibold text-neutral-100 hover:underline"
+          >
+            {item.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

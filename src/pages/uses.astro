@@ -1,0 +1,53 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import { PROJECTS } from "../data/projects";
+import { USES } from "../data/uses";
+import BaseLayout from "../layouts/base-layout.astro";
+
+const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
+---
+
+<BaseLayout title="Uses" description="開発環境・使用ツール">
+  <PageHeading title="Uses" description="開発環境・使用ツール" />
+  <div class="space-y-8">
+    {
+      USES.map((group) => (
+        <section>
+          <h2 class="mb-2 text-lg font-bold text-neutral-100">
+            {group.category}
+          </h2>
+          <ul class="list-disc space-y-1 pl-5">
+            {group.items.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-neutral-200 hover:underline"
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+    {
+      dotfiles && (
+        <p class="text-sm text-neutral-400">
+          設定は{" "}
+          <a
+            href={dotfiles.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-neutral-200 hover:underline"
+          >
+            dotfiles
+          </a>{" "}
+          で管理している。
+        </p>
+      )
+    }
+  </div>
+</BaseLayout>

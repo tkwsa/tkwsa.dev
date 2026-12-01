@@ -1,0 +1,20 @@
+---
+import PageHeading from "../components/page-heading.astro";
+import PostList from "../components/post-list.astro";
+import { TALKS } from "../data/talks";
+import BaseLayout from "../layouts/base-layout.astro";
+
+const items = [...TALKS]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((talk) => ({
+    href: talk.url,
+    title: talk.title,
+    date: talk.date.replaceAll("-", "."),
+    category: talk.event,
+  }));
+---
+
+<BaseLayout title="Talks" description="技術登壇・LT・発表資料">
+  <PageHeading title="Talks" description="技術登壇・LT・発表資料" />
+  <PostList items={items} emptyMessage="No talks yet." />
+</BaseLayout>
