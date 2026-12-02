@@ -1,5 +1,7 @@
 ---
-export type PostListItem = {
+import { externalLinkAttrs } from "../lib/links";
+
+type PostListItem = {
   href: string;
   title: string;
   date: string;
@@ -27,6 +29,7 @@ const { items, emptyMessage } = Astro.props;
           </p>
           <a
             href={item.href}
+            {...externalLinkAttrs(item.href)}
             class="mt-1 block font-semibold text-neutral-100 hover:underline"
           >
             {item.title}

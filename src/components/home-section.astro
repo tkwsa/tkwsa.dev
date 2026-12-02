@@ -1,0 +1,15 @@
+---
+import type { HomeSectionMeta } from "../data/navigation";
+
+type Props = {
+  section: HomeSectionMeta;
+};
+
+const { id, title, description } = Astro.props.section;
+---
+
+<section class="mt-16" aria-labelledby={id}>
+  <h2 id={id} class="text-xl font-bold text-neutral-100">{title}</h2>
+  <p class="mt-1 mb-4 text-sm text-neutral-500">{description}</p>
+  <slot />
+</section>
