@@ -1,6 +1,7 @@
 ---
 import { HEADER_NAV } from "../data/navigation";
 import { PROFILE } from "../data/profile";
+import { externalLinkAttrs } from "../lib/links";
 import GithubIcon from "./github-icon.astro";
 ---
 
@@ -25,8 +26,7 @@ import GithubIcon from "./github-icon.astro";
       <li>
         <a
           href={PROFILE.github.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...externalLinkAttrs(PROFILE.github.url)}
           aria-label={PROFILE.github.label}
           class="text-neutral-400 transition-colors hover:text-neutral-100"
         >

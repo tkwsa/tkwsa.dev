@@ -39,3 +39,10 @@ if (contentDirEnv) {
   ]);
   git(["-C", DEFAULT_DIR, "sparse-checkout", "set", "articles"]);
 }
+
+// 途中で失敗した clone や CONTENT_DIR の指定ミスで articles/ が無いと、記事 0 件のままビルドが通ってしまう
+if (!existsSync(`${contentDir}/articles`)) {
+  throw new Error(
+    `${contentDir}/articles が無い。${DEFAULT_DIR} を消して取り直すか CONTENT_DIR を確認する`,
+  );
+}

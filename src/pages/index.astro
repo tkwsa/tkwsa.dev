@@ -59,7 +59,7 @@ const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
   </section>
 
   <HomeSection section={SECTIONS.blog}>
-    <PostList items={articles} emptyMessage="No articles yet." />
+    <PostList items={articles} emptyMessage="No articles yet." lang="ja" />
   </HomeSection>
 
   <HomeSection section={SECTIONS.projects}>
@@ -85,8 +85,7 @@ const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
                 <li>
                   <a
                     href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...externalLinkAttrs(item.url)}
                     class="text-neutral-200 hover:underline"
                   >
                     {item.name}
@@ -104,8 +103,7 @@ const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
           My configuration lives in{" "}
           <a
             href={dotfiles.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            {...externalLinkAttrs(dotfiles.url)}
             class="text-neutral-200 hover:underline"
           >
             dotfiles

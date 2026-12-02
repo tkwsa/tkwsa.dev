@@ -6,3 +6,5 @@ dist/
 !.env.example
 .DS_Store
 .content/
+# 旧 fetch-content がコピーしていた記事画像。古いクローンに残っていても誤ってコミットしない
+public/images/
