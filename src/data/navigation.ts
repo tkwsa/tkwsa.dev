@@ -3,15 +3,37 @@ export type NavItem = {
   href: string;
 };
 
-export const HEADER_NAV: readonly NavItem[] = [
-  { label: "Blog", href: "/blog/" },
-  { label: "Notes", href: "/notes/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "About", href: "/about/" },
-];
+export type HomeSectionMeta = {
+  /** トップページ内の見出しの id。ヘッダーのアンカー（/#id）の飛び先 */
+  id: string;
+  title: string;
+  description: string;
+};
 
-export const FOOTER_NAV: readonly NavItem[] = [
-  { label: "Talks", href: "/talks/" },
-  { label: "Uses", href: "/uses/" },
-  { label: "RSS", href: "/rss.xml" },
-];
+/** トップページのセクション。並び順がそのままヘッダーの並び順になる */
+export const SECTIONS = {
+  blog: {
+    id: "blog",
+    title: "Blog",
+    description: "Technical articles on Zenn (in Japanese)",
+  },
+  projects: {
+    id: "projects",
+    title: "Projects",
+    description: "Side projects, OSS, and developer tools",
+  },
+  talks: {
+    id: "talks",
+    title: "Talks",
+    description: "Talks, lightning talks, and slides",
+  },
+  uses: {
+    id: "uses",
+    title: "Uses",
+    description: "Development environment and tools",
+  },
+} as const satisfies Record<string, HomeSectionMeta>;
+
+export const HEADER_NAV: readonly NavItem[] = Object.values(SECTIONS).map(
+  (section) => ({ label: section.title, href: `/#${section.id}` }),
+);

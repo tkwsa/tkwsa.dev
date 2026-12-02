@@ -1,29 +1,7 @@
 ---
-import { FOOTER_NAV } from "../data/navigation";
 import { PROFILE } from "../data/profile";
 ---
 
-<footer
-  class="mt-16 flex flex-wrap gap-x-2 border-t border-neutral-800 pt-6 text-sm text-neutral-500"
->
-  <span>&copy; {new Date().getFullYear()} {PROFILE.name}</span>
-  {
-    FOOTER_NAV.map((item) => (
-      <>
-        <span aria-hidden="true">·</span>
-        <a href={item.href} class="hover:text-neutral-300">
-          {item.label}
-        </a>
-      </>
-    ))
-  }
-  <span aria-hidden="true">·</span>
-  <a
-    href={PROFILE.github.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    class="hover:text-neutral-300"
-  >
-    {PROFILE.github.label}
-  </a>
+<footer class="mt-16 border-t border-neutral-800 pt-6 text-sm text-neutral-500">
+  &copy; {new Date().getFullYear()} {PROFILE.name}
 </footer>

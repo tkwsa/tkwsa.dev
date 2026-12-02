@@ -1,57 +1,118 @@
 ---
+import HomeSection from "../components/home-section.astro";
 import PostList from "../components/post-list.astro";
 import ProjectCard from "../components/project-card.astro";
 import TagList from "../components/tag-list.astro";
-import { PROFILE } from "../data/profile";
+import { SECTIONS } from "../data/navigation";
+import { PROFILE, PROFILE_LINKS } from "../data/profile";
 import { PROJECTS } from "../data/projects";
+import { TALKS } from "../data/talks";
+import { USES } from "../data/uses";
 import BaseLayout from "../layouts/base-layout.astro";
 import { formatDate, getPublishedArticles } from "../lib/content";
+import { externalLinkAttrs } from "../lib/links";
 
-const LATEST_COUNT = 5;
+const articles = (await getPublishedArticles()).map((article) => ({
+  href: article.url,
+  title: article.data.title,
+  date: formatDate(article.publishedAt),
+  category: article.data.topics[0],
+}));
 
-const latestArticles = (await getPublishedArticles())
-  .slice(0, LATEST_COUNT)
-  .map((article) => ({
-    href: `/blog/${article.id}/`,
-    title: article.data.title,
-    date: formatDate(article.publishedAt),
-    category: article.data.topics[0],
+const talks = [...TALKS]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((talk) => ({
+    href: talk.url,
+    title: talk.title,
+    date: formatDate(new Date(talk.date)),
+    category: talk.event,
   }));
+
+const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
 ---
 
 <BaseLayout>
   <section>
-    <p class="text-xs uppercase tracking-widest text-neutral-500">
-      Hello, world.
-    </p>
-    <h1 class="mt-3 text-4xl font-bold tracking-tight text-neutral-100">
-      Hi, I'm {PROFILE.name}.
+    <h1 class="text-4xl font-bold tracking-tight text-neutral-100">
+      {PROFILE.name}
     </h1>
-    <p class="mt-3 text-neutral-400">{PROFILE.role}</p>
-    <p class="mt-2 text-sm text-neutral-400">{PROFILE.bio}</p>
+    <p class="mt-2 text-neutral-400">{PROFILE.role}</p>
+    <p class="mt-4 text-sm text-neutral-400">{PROFILE.bio}</p>
     <div class="mt-4">
       <TagList tags={PROFILE.skills} />
     </div>
+    <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {
+        PROFILE_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.url}
+              {...externalLinkAttrs(link.url)}
+              class="text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-100 hover:underline"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class="mt-14" aria-labelledby="latest-articles">
-    <h2 id="latest-articles" class="text-xl font-bold text-neutral-100">
-      Latest articles
-    </h2>
-    <PostList items={latestArticles} emptyMessage="No articles yet." />
-    <p class="mt-2 text-sm">
-      <a href="/blog/" class="text-neutral-400 hover:text-neutral-100"
-        >All articles &rarr;</a
-      >
-    </p>
-  </section>
+  <HomeSection section={SECTIONS.blog}>
+    <PostList items={articles} emptyMessage="No articles yet." />
+  </HomeSection>
 
-  <section class="mt-14" aria-labelledby="projects">
-    <h2 id="projects" class="mb-4 text-xl font-bold text-neutral-100">
-      Projects
-    </h2>
+  <HomeSection section={SECTIONS.projects}>
     <div class="grid gap-3 sm:grid-cols-2">
       {PROJECTS.map((project) => <ProjectCard project={project} />)}
     </div>
-  </section>
+  </HomeSection>
+
+  <HomeSection section={SECTIONS.talks}>
+    <PostList items={talks} emptyMessage="No talks yet." />
+  </HomeSection>
+
+  <HomeSection section={SECTIONS.uses}>
+    <div class="grid gap-6 sm:grid-cols-3">
+      {
+        USES.map((group) => (
+          <div>
+            <h3 class="mb-2 font-semibold text-neutral-100">
+              {group.category}
+            </h3>
+            <ul class="list-disc space-y-1 pl-5">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-neutral-200 hover:underline"
+                  >
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+    {
+      dotfiles && (
+        <p class="mt-6 text-sm text-neutral-400">
+          My configuration lives in{" "}
+          <a
+            href={dotfiles.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-neutral-200 hover:underline"
+          >
+            dotfiles
+          </a>
+          .
+        </p>
+      )
+    }
+  </HomeSection>
 </BaseLayout>
