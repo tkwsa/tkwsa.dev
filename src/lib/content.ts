@@ -1,7 +1,11 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { PROFILE } from "../data/profile";
 
-export type Article = CollectionEntry<"articles"> & { publishedAt: Date };
-export type Note = CollectionEntry<"notes">;
+export type Article = CollectionEntry<"articles"> & {
+  publishedAt: Date;
+  /** Zenn の記事 URL（GitHub 連携ではファイル名が slug になる） */
+  url: string;
+};
 
 /** Zenn の published_at（JST）を Date にする */
 const parsePublishedAt = (id: string, value: string | Date): Date => {
@@ -31,17 +35,12 @@ export const getPublishedArticles = async (): Promise<Article[]> => {
             {
               ...entry,
               publishedAt: parsePublishedAt(entry.id, entry.data.published_at),
+              url: `${PROFILE.zenn.url}/articles/${entry.id}`,
             },
           ],
     )
     .filter((article) => article.publishedAt.getTime() <= now)
     .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
-};
-
-/** 公開するメモを新しい順で返す */
-export const getPublishedNotes = async (): Promise<Note[]> => {
-  const entries = await getCollection("notes", ({ data }) => data.published);
-  return entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 };
 
 const DATE_FORMATTER = new Intl.DateTimeFormat("ja-JP", {

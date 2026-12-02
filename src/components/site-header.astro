@@ -1,9 +1,8 @@
 ---
 import { HEADER_NAV } from "../data/navigation";
 import { PROFILE } from "../data/profile";
+import { externalLinkAttrs } from "../lib/links";
 import GithubIcon from "./github-icon.astro";
-
-const currentPath = Astro.url.pathname;
 ---
 
 <header class="flex items-center justify-between border-b border-neutral-800 pb-6">
@@ -17,8 +16,7 @@ const currentPath = Astro.url.pathname;
           <li>
             <a
               href={item.href}
-              aria-current={currentPath.startsWith(item.href) ? "page" : undefined}
-              class="text-neutral-400 transition-colors hover:text-neutral-100 aria-[current=page]:text-neutral-100"
+              class="text-neutral-400 transition-colors hover:text-neutral-100"
             >
               {item.label}
             </a>
@@ -28,8 +26,7 @@ const currentPath = Astro.url.pathname;
       <li>
         <a
           href={PROFILE.github.url}
-          target="_blank"
-          rel="noopener noreferrer"
+          {...externalLinkAttrs(PROFILE.github.url)}
           aria-label={PROFILE.github.label}
           class="text-neutral-400 transition-colors hover:text-neutral-100"
         >

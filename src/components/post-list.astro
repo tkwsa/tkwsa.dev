@@ -1,5 +1,7 @@
 ---
-export type PostListItem = {
+import { externalLinkAttrs } from "../lib/links";
+
+type PostListItem = {
   href: string;
   title: string;
   date: string;
@@ -9,9 +11,11 @@ export type PostListItem = {
 type Props = {
   items: readonly PostListItem[];
   emptyMessage: string;
+  /** 項目の言語がページ（en）と違うときに指定する。スクリーンリーダーの読み上げ言語に効く */
+  lang?: string;
 };
 
-const { items, emptyMessage } = Astro.props;
+const { items, emptyMessage, lang } = Astro.props;
 ---
 
 {
@@ -20,13 +24,15 @@ const { items, emptyMessage } = Astro.props;
   ) : (
     <ul class="divide-y divide-neutral-800">
       {items.map((item) => (
-        <li class="py-5">
+        <li class="py-5" lang={lang}>
           <p class="text-sm text-neutral-500">
             {item.date}
             {item.category && ` · ${item.category}`}
           </p>
           <a
             href={item.href}
+            hreflang={lang}
+            {...externalLinkAttrs(item.href)}
             class="mt-1 block font-semibold text-neutral-100 hover:underline"
           >
             {item.title}
