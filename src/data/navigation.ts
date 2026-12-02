@@ -10,7 +10,7 @@ export type HomeSectionMeta = {
   description: string;
 };
 
-/** トップページのセクション。並び順がそのままヘッダーの並び順になる */
+/** トップページのセクション。並び順がヘッダーの並び順になる（ページ内の並びは index.astro 側で揃える） */
 export const SECTIONS = {
   blog: {
     id: "blog",
