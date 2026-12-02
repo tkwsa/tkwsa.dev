@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import GoogleAnalytics from "../components/google-analytics.astro";
 import SiteFooter from "../components/site-footer.astro";
 import SiteHeader from "../components/site-header.astro";
 import { PROFILE } from "../data/profile";
@@ -44,6 +45,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <GoogleAnalytics />
   </head>
   <body class="bg-neutral-950 font-sans text-neutral-300 antialiased">
     <div class="mx-auto max-w-3xl px-5 py-8">
