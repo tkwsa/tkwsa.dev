@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
     site,
     items: articles.map((article) => ({
       title: article.data.title,
-      link: `/blog/${article.id}/`,
+      link: article.url,
       pubDate: article.publishedAt,
       categories: article.data.topics,
     })),

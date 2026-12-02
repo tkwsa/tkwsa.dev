@@ -7,11 +7,11 @@ const CONTENT_DIR =
   process.env["CONTENT_DIR"]?.trim() || ".content/engineering-blog";
 
 /**
- * Zenn の GitHub 連携と同じ frontmatter をそのまま読む。
+ * Zenn の GitHub 連携と同じ frontmatter をそのまま読む。本文はサイトで描画せず、一覧から Zenn へリンクする。
  * Zenn 側で解釈できなくなるため、独自フィールドは足さないこと。
  */
 const articles = defineCollection({
-  loader: glob({ pattern: "*.{md,mdx}", base: `${CONTENT_DIR}/articles` }),
+  loader: glob({ pattern: "*.md", base: `${CONTENT_DIR}/articles` }),
   schema: z
     .object({
       title: z.string(),
@@ -37,15 +37,4 @@ const articles = defineCollection({
     }),
 });
 
-/** tkwsa.dev だけに載せる短い技術メモ・TIL */
-const notes = defineCollection({
-  loader: glob({ pattern: "*.{md,mdx}", base: `${CONTENT_DIR}/notes` }),
-  schema: z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    published: z.boolean().default(true),
-  }),
-});
-
-export const collections = { articles, notes };
+export const collections = { articles };

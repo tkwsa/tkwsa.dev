@@ -1,13 +1,11 @@
-// engineering-blog リポジトリ（記事の実体）をビルド前に取得する。
+// engineering-blog リポジトリ（Zenn 記事の原稿）をビルド前に取得する。記事一覧の frontmatter だけ読む。
 // CONTENT_DIR が指定されていればそのディレクトリをそのまま使う（ローカルの clone で執筆中の確認用）。
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const REPO_URL = "https://github.com/tkwsa/engineering-blog.git";
 const DEFAULT_DIR = ".content/engineering-blog";
-// Zenn の GitHub 連携は記事画像をリポジトリ直下の images/ に置き /images/xxx.png で参照する
-const PUBLIC_IMAGES_DIR = "public/images";
 
 const git = (args) => execFileSync("git", args, { stdio: "inherit" });
 
@@ -28,10 +26,23 @@ if (contentDirEnv) {
     );
   }
 } else {
-  git(["clone", "--depth", "1", "--quiet", REPO_URL, DEFAULT_DIR]);
+  // サイトが読むのは articles/ の frontmatter だけなので、画像などは取らない
+  git([
+    "clone",
+    "--depth",
+    "1",
+    "--filter=blob:none",
+    "--sparse",
+    "--quiet",
+    REPO_URL,
+    DEFAULT_DIR,
+  ]);
+  git(["-C", DEFAULT_DIR, "sparse-checkout", "set", "articles"]);
 }
 
-rmSync(PUBLIC_IMAGES_DIR, { recursive: true, force: true });
-if (existsSync(`${contentDir}/images`)) {
-  cpSync(`${contentDir}/images`, PUBLIC_IMAGES_DIR, { recursive: true });
+// 途中で失敗した clone や CONTENT_DIR の指定ミスで articles/ が無いと、記事 0 件のままビルドが通ってしまう
+if (!existsSync(`${contentDir}/articles`)) {
+  throw new Error(
+    `${contentDir}/articles が無い。${DEFAULT_DIR} を消して取り直すか CONTENT_DIR を確認する`,
+  );
 }
