@@ -1,9 +1,10 @@
 ---
 import "../styles/global.css";
-import GoogleAnalytics from "../components/google-analytics.astro";
+import CookieConsent from "../components/cookie-consent.astro";
 import SiteFooter from "../components/site-footer.astro";
 import SiteHeader from "../components/site-header.astro";
 import { PROFILE } from "../data/profile";
+import { GA_MEASUREMENT_ID } from "../lib/google-analytics";
 
 type Props = {
   title?: string;
@@ -47,7 +48,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <GoogleAnalytics />
   </head>
   <body class="bg-neutral-950 font-sans text-neutral-300 antialiased">
     <div class="mx-auto max-w-3xl px-5 py-8">
@@ -57,5 +57,6 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
       </main>
       <SiteFooter />
     </div>
+    {GA_MEASUREMENT_ID && <CookieConsent />}
   </body>
 </html>
