@@ -1,0 +1,82 @@
+---
+// Cookie 同意バナーと、同意に応じた GA の読み込み・停止をまとめて持つ。
+// GA を使わないビルド（測定 ID 未設定）では base-layout 側でこのコンポーネントごと出さない
+const buttonClass =
+  "rounded-md px-3 py-1.5 text-sm font-medium transition-colors";
+---
+
+<div
+  id="cookie-consent"
+  role="region"
+  aria-label="Cookie consent"
+  hidden
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-neutral-800 bg-neutral-900/95 px-5 py-4 backdrop-blur"
+>
+  <div
+    class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="text-sm text-neutral-400">
+      This site uses Google Analytics cookies to understand how visitors use it.
+      See the{" "}
+      <a
+        href="/privacy/"
+        class="text-neutral-300 underline underline-offset-4 transition-colors hover:text-neutral-100"
+      >
+        Privacy Policy
+      </a>
+      .
+    </p>
+    <div class="flex shrink-0 gap-2">
+      <button
+        type="button"
+        data-cookie-consent="denied"
+        class:list={[
+          buttonClass,
+          "border border-neutral-700 text-neutral-300 hover:bg-neutral-800",
+        ]}
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        data-cookie-consent="granted"
+        class:list={[
+          buttonClass,
+          "bg-neutral-100 text-neutral-900 hover:bg-white",
+        ]}
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    isCookieConsent,
+    setCookieConsent,
+    subscribeCookieConsent,
+  } from "../lib/cookie-consent";
+  import {
+    loadGoogleAnalytics,
+    stopGoogleAnalytics,
+  } from "../lib/google-analytics";
+
+  const banner = document.getElementById("cookie-consent");
+
+  subscribeCookieConsent((consent) => {
+    if (banner) banner.hidden = consent !== null;
+    // null（未選択・設定のやり直し中）は選択が出るまで現状維持
+    if (consent === "granted") loadGoogleAnalytics();
+    if (consent === "denied") stopGoogleAnalytics();
+  });
+
+  for (const button of banner?.querySelectorAll<HTMLButtonElement>(
+    "button[data-cookie-consent]",
+  ) ?? []) {
+    button.addEventListener("click", () => {
+      const consent = button.dataset["cookieConsent"];
+      if (isCookieConsent(consent)) setCookieConsent(consent);
+    });
+  }
+</script>

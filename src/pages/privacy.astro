@@ -1,0 +1,153 @@
+---
+import { PROFILE } from "../data/profile";
+import BaseLayout from "../layouts/base-layout.astro";
+import { GA_MEASUREMENT_ID } from "../lib/google-analytics";
+import { externalLinkAttrs } from "../lib/links";
+
+/** 内容を変えたら更新する */
+const LAST_UPDATED = "2026-12-03";
+
+const LINKS = {
+  googlePrivacy: "https://policies.google.com/privacy",
+  googlePartners: "https://policies.google.com/technologies/partner-sites",
+  gaOptOut: "https://tools.google.com/dlpage/gaoptout",
+  cloudflarePrivacy: "https://www.cloudflare.com/privacypolicy/",
+} as const;
+
+const linkClass =
+  "text-neutral-300 underline underline-offset-4 transition-colors hover:text-neutral-100";
+const headingClass = "mt-10 text-xl font-bold text-neutral-100";
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How tkwsa.dev uses Google Analytics and cookies."
+>
+  <h1 class="text-3xl font-bold tracking-tight text-neutral-100">
+    Privacy Policy
+  </h1>
+  <p class="mt-2 text-sm text-neutral-500">
+    Last updated: <time datetime={LAST_UPDATED}>{LAST_UPDATED}</time>
+  </p>
+
+  <div class="mt-8 space-y-4 text-sm leading-relaxed text-neutral-400">
+    <p>
+      This page explains what information is collected when you visit
+      tkwsa.dev (the "Site") and how it is used. The Site is a personal
+      website run by {PROFILE.name}.
+    </p>
+
+    <h2 class={headingClass}>Analytics</h2>
+    <p>
+      The Site uses Google Analytics 4, a web analytics service provided by
+      Google LLC, to understand how visitors use the Site and to improve its
+      content. Google Analytics is loaded only after you click "Accept" on the
+      cookie banner; if you decline or make no choice, no analytics data is
+      sent to Google. Once enabled, Google Analytics uses cookies (such as <code>_ga</code> and
+      <code>_ga_*</code>) and similar technologies to collect information
+      such as:
+    </p>
+    <ul class="list-disc space-y-1 pl-5">
+      <li>Pages you visit and how long you stay on them</li>
+      <li>The page or site that referred you to the Site</li>
+      <li>Browser, operating system, device type, and screen size</li>
+      <li>Approximate location (country or city) derived from your IP address</li>
+    </ul>
+    <p>
+      This information does not identify you personally. The Site does not
+      use Google Analytics advertising features, and the collected data is
+      used only for aggregate statistics about the Site.
+    </p>
+    <p>
+      The data is collected and processed by Google in accordance with the
+      {" "}
+      <a
+        href={LINKS.googlePrivacy}
+        {...externalLinkAttrs(LINKS.googlePrivacy)}
+        class={linkClass}>Google Privacy Policy</a
+      >. For more details, see
+      {" "}
+      <a
+        href={LINKS.googlePartners}
+        {...externalLinkAttrs(LINKS.googlePartners)}
+        class={linkClass}
+        >How Google uses information from sites or apps that use our services</a
+      >.
+    </p>
+
+    <h2 class={headingClass}>Your choices</h2>
+    <p>
+      Your choice is stored in your browser's local storage, so the banner is
+      not shown again. You can change it at any time. If you withdraw your
+      consent, analytics stops and the Google Analytics cookies on this Site
+      are deleted.
+    </p>
+    {
+      GA_MEASUREMENT_ID && (
+        <p>
+          <button
+            type="button"
+            data-cookie-settings
+            class="rounded-md border border-neutral-700 px-3 py-1.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-neutral-800"
+          >
+            Cookie settings
+          </button>
+        </p>
+      )
+    }
+    <p>
+      You can also disable cookies in your browser settings, or prevent your data
+      from being collected by Google Analytics by installing the
+      {" "}
+      <a
+        href={LINKS.gaOptOut}
+        {...externalLinkAttrs(LINKS.gaOptOut)}
+        class={linkClass}>Google Analytics Opt-out Browser Add-on</a
+      >. The Site works normally without cookies.
+    </p>
+
+    <h2 class={headingClass}>Hosting</h2>
+    <p>
+      The Site is hosted on Cloudflare Pages. Cloudflare may process technical
+      information such as IP addresses to deliver and protect the Site. See the
+      {" "}
+      <a
+        href={LINKS.cloudflarePrivacy}
+        {...externalLinkAttrs(LINKS.cloudflarePrivacy)}
+        class={linkClass}>Cloudflare Privacy Policy</a
+      > for details.
+    </p>
+
+    <h2 class={headingClass}>External links</h2>
+    <p>
+      The Site links to external services such as GitHub, Zenn, and DEV. Once
+      you leave the Site, the privacy policies of those services apply.
+    </p>
+
+    <h2 class={headingClass}>Changes to this policy</h2>
+    <p>
+      This policy may be updated without notice. The latest version is always
+      available on this page.
+    </p>
+
+    <h2 class={headingClass}>Contact</h2>
+    <p>
+      For questions about this policy, please reach out via
+      {" "}
+      <a
+        href={PROFILE.github.url}
+        {...externalLinkAttrs(PROFILE.github.url)}
+        class={linkClass}>GitHub</a
+      >.
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  import { resetCookieConsent } from "../lib/cookie-consent";
+
+  // 選択を取り消すとバナー（cookie-consent.astro）が出し直される
+  document
+    .querySelector("button[data-cookie-settings]")
+    ?.addEventListener("click", resetCookieConsent);
+</script>
