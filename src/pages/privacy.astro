@@ -149,7 +149,10 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
   import { openCookieSettings } from "../lib/cookie-consent";
 
   // バナー（cookie-consent.astro）を開き直す。保存済みの選択は押し直すまで変わらない
-  document
-    .querySelector("button[data-cookie-settings]")
-    ?.addEventListener("click", openCookieSettings);
+  const settingsButton = document.querySelector<HTMLButtonElement>(
+    "button[data-cookie-settings]",
+  );
+  settingsButton?.addEventListener("click", () =>
+    openCookieSettings(settingsButton),
+  );
 </script>

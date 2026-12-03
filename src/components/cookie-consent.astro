@@ -66,7 +66,13 @@ const buttonClass =
 
   const banner = document.getElementById("cookie-consent");
   // 「Cookie settings」から開いたときの戻り先。閉じたらここへフォーカスを戻す
+  // （Safari / Firefox はクリックでボタンにフォーカスしないので、activeElement ではなく開いた側から受け取る）
   let returnFocusTo: HTMLElement | null = null;
+
+  const restoreFocus = (): void => {
+    returnFocusTo?.focus();
+    returnFocusTo = null;
+  };
 
   subscribeCookieConsent((consent) => {
     if (banner) banner.hidden = consent !== null;
@@ -74,14 +80,18 @@ const buttonClass =
     if (consent === "denied") stopGoogleAnalytics();
   });
 
-  onOpenCookieSettings(() => {
+  onOpenCookieSettings((opener) => {
     if (!banner) return;
-    returnFocusTo =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
+    returnFocusTo = opener;
     banner.hidden = false;
     banner.focus();
+  });
+
+  // 開き直したバナーは、選択を変えずに Escape で閉じられる（保存済みの選択はそのまま）
+  banner?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !returnFocusTo) return;
+    banner.hidden = true;
+    restoreFocus();
   });
 
   for (const button of banner?.querySelectorAll<HTMLButtonElement>(
@@ -91,9 +101,8 @@ const buttonClass =
       const consent = button.dataset["cookieConsent"];
       if (!isCookieConsent(consent)) return;
       setCookieConsent(consent);
-      // 初回表示（自動で出たバナー）では戻り先が無いので、フォーカスはそのまま
-      returnFocusTo?.focus();
-      returnFocusTo = null;
+      // 自動で出たバナーには戻り先が無い（押したボタンが隠れるのでフォーカスは body に落ちる）
+      restoreFocus();
     });
   }
 </script>
