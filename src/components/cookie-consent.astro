@@ -9,8 +9,9 @@ const buttonClass =
   id="cookie-consent"
   role="region"
   aria-label="Cookie consent"
+  tabindex="-1"
   hidden
-  class="fixed inset-x-0 bottom-0 z-50 border-t border-neutral-800 bg-neutral-900/95 px-5 py-4 backdrop-blur"
+  class="fixed inset-x-0 bottom-0 z-50 focus:outline-none border-t border-neutral-800 bg-neutral-900/95 px-5 py-4 backdrop-blur"
 >
   <div
     class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
@@ -54,6 +55,7 @@ const buttonClass =
 <script>
   import {
     isCookieConsent,
+    onOpenCookieSettings,
     setCookieConsent,
     subscribeCookieConsent,
   } from "../lib/cookie-consent";
@@ -63,12 +65,23 @@ const buttonClass =
   } from "../lib/google-analytics";
 
   const banner = document.getElementById("cookie-consent");
+  // 「Cookie settings」から開いたときの戻り先。閉じたらここへフォーカスを戻す
+  let returnFocusTo: HTMLElement | null = null;
 
   subscribeCookieConsent((consent) => {
     if (banner) banner.hidden = consent !== null;
-    // null（未選択・設定のやり直し中）は選択が出るまで現状維持
     if (consent === "granted") loadGoogleAnalytics();
     if (consent === "denied") stopGoogleAnalytics();
+  });
+
+  onOpenCookieSettings(() => {
+    if (!banner) return;
+    returnFocusTo =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    banner.hidden = false;
+    banner.focus();
   });
 
   for (const button of banner?.querySelectorAll<HTMLButtonElement>(
@@ -76,7 +89,11 @@ const buttonClass =
   ) ?? []) {
     button.addEventListener("click", () => {
       const consent = button.dataset["cookieConsent"];
-      if (isCookieConsent(consent)) setCookieConsent(consent);
+      if (!isCookieConsent(consent)) return;
+      setCookieConsent(consent);
+      // 初回表示（自動で出たバナー）では戻り先が無いので、フォーカスはそのまま
+      returnFocusTo?.focus();
+      returnFocusTo = null;
     });
   }
 </script>

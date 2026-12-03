@@ -54,8 +54,9 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
       <li>Approximate location (country or city) derived from your IP address</li>
     </ul>
     <p>
-      This information does not identify you personally. The Site does not
-      use Google Analytics advertising features, and the collected data is
+      This information is not used to identify you personally. The Site does
+      not use Google Analytics advertising features (Google signals and ad
+      personalization are disabled), and the collected data is
       used only for aggregate statistics about the Site.
     </p>
     <p>
@@ -78,7 +79,7 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
     <h2 class={headingClass}>Your choices</h2>
     <p>
       Your choice is stored in your browser's local storage, so the banner is
-      not shown again. You can change it at any time. If you withdraw your
+      not shown again. You can change it at any time with the button below. If you withdraw your
       consent, analytics stops and the Google Analytics cookies on this Site
       are deleted.
     </p>
@@ -88,6 +89,7 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
           <button
             type="button"
             data-cookie-settings
+            aria-controls="cookie-consent"
             class="rounded-md border border-neutral-700 px-3 py-1.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-neutral-800"
           >
             Cookie settings
@@ -144,10 +146,10 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
 </BaseLayout>
 
 <script>
-  import { resetCookieConsent } from "../lib/cookie-consent";
+  import { openCookieSettings } from "../lib/cookie-consent";
 
-  // 選択を取り消すとバナー（cookie-consent.astro）が出し直される
+  // バナー（cookie-consent.astro）を開き直す。保存済みの選択は押し直すまで変わらない
   document
     .querySelector("button[data-cookie-settings]")
-    ?.addEventListener("click", resetCookieConsent);
+    ?.addEventListener("click", openCookieSettings);
 </script>
