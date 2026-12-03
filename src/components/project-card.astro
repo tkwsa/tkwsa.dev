@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../data/projects";
+import { externalLinkAttrs } from "../lib/links";
 import GithubIcon from "./github-icon.astro";
 
 type Props = {
@@ -7,17 +8,33 @@ type Props = {
 };
 
 const { project } = Astro.props;
+const homepageLabel = project.homepage?.replace(/^https?:\/\//, "");
 ---
 
-<a
-  href={project.url}
-  target="_blank"
-  rel="noopener noreferrer"
-  class="block rounded-lg border border-neutral-800 p-4 transition-colors hover:border-neutral-600"
+<!-- カード全体は GitHub へのリンク（名前リンクを after で全面に広げる）。homepage はその上に重ねて別リンクにする -->
+<div
+  class="relative rounded-lg border border-neutral-800 p-4 transition-colors hover:border-neutral-600"
 >
-  <p class="flex items-center gap-2 font-semibold text-neutral-100">
-    <GithubIcon />
-    {project.name}
+  <p class="font-semibold text-neutral-100">
+    <a
+      href={project.url}
+      {...externalLinkAttrs(project.url)}
+      class="flex items-center gap-2 after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-neutral-400"
+    >
+      <GithubIcon />
+      {project.name}
+    </a>
   </p>
   <p class="mt-1 text-sm text-neutral-400">{project.description}</p>
-</a>
+  {
+    project.homepage && (
+      <a
+        href={project.homepage}
+        {...externalLinkAttrs(project.homepage)}
+        class="relative z-10 mt-2 inline-block text-sm text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-100 hover:underline"
+      >
+        {homepageLabel} <span aria-hidden="true">↗</span>
+      </a>
+    )
+  }
+</div>
