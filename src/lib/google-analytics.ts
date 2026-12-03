@@ -14,7 +14,11 @@ type GtagCommand =
         allow_ad_personalization_signals: boolean;
       },
     ]
-  | ["consent", "update", { analytics_storage: "granted" | "denied" }];
+  | [
+      "consent",
+      "default" | "update",
+      { analytics_storage: "granted" | "denied" },
+    ];
 
 declare global {
   interface Window {
@@ -44,6 +48,8 @@ export const loadGoogleAnalytics = (): void => {
   loaded = true;
 
   window.dataLayer = window.dataLayer || [];
+  // ここに来るのは同意済みのときだけ。撤回時の update と対になるよう default を明示する
+  gtag("consent", "default", { analytics_storage: "granted" });
   gtag("js", new Date());
   // プラポリで「広告機能は使わない」と書いているので、管理画面の設定に関わらずコード側で止める
   gtag("config", GA_MEASUREMENT_ID, {

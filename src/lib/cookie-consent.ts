@@ -8,7 +8,7 @@ const OPEN_EVENT = "cookie-consent-open";
 declare global {
   interface WindowEventMap {
     [CHANGE_EVENT]: CustomEvent<CookieConsent | null>;
-    [OPEN_EVENT]: Event;
+    [OPEN_EVENT]: CustomEvent<HTMLElement | null>;
   }
 }
 
@@ -43,12 +43,15 @@ export const setCookieConsent = (consent: CookieConsent): void => {
  * 同意バナーを開き直す（プラポリの「Cookie settings」用）。
  * 保存済みの選択は Accept / Decline が押されるまで変えない
  */
-export const openCookieSettings = (): void => {
-  window.dispatchEvent(new Event(OPEN_EVENT));
+export const openCookieSettings = (opener: HTMLElement | null): void => {
+  window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: opener }));
 };
 
-export const onOpenCookieSettings = (listener: () => void): void => {
-  window.addEventListener(OPEN_EVENT, listener);
+/** opener は開いた側の要素。閉じたときのフォーカスの戻り先に使う */
+export const onOpenCookieSettings = (
+  listener: (opener: HTMLElement | null) => void,
+): void => {
+  window.addEventListener(OPEN_EVENT, (event) => listener(event.detail));
 };
 
 /** 現在の同意状態で即座に 1 回呼び、以降は変わるたびに呼ぶ */
