@@ -3,10 +3,12 @@ export type CookieConsent = "granted" | "denied";
 
 const STORAGE_KEY = "cookie-consent";
 const CHANGE_EVENT = "cookie-consent-change";
+const OPEN_EVENT = "cookie-consent-open";
 
 declare global {
   interface WindowEventMap {
     [CHANGE_EVENT]: CustomEvent<CookieConsent | null>;
+    [OPEN_EVENT]: Event;
   }
 }
 
@@ -37,14 +39,16 @@ export const setCookieConsent = (consent: CookieConsent): void => {
   notify(consent);
 };
 
-/** 選択を取り消してバナーを出し直す（プラポリの「Cookie settings」用） */
-export const resetCookieConsent = (): void => {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch {
-    // 何もしない
-  }
-  notify(null);
+/**
+ * 同意バナーを開き直す（プラポリの「Cookie settings」用）。
+ * 保存済みの選択は Accept / Decline が押されるまで変えない
+ */
+export const openCookieSettings = (): void => {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+};
+
+export const onOpenCookieSettings = (listener: () => void): void => {
+  window.addEventListener(OPEN_EVENT, listener);
 };
 
 /** 現在の同意状態で即座に 1 回呼び、以降は変わるたびに呼ぶ */

@@ -4,7 +4,17 @@ import { PUBLIC_GA_MEASUREMENT_ID } from "astro:env/client";
 /** 測定 ID はビルド時に埋め込まれる。未設定のビルド（ローカル・Preview）では GA も同意 UI も出さない */
 export const GA_MEASUREMENT_ID = PUBLIC_GA_MEASUREMENT_ID;
 
-type GtagCommand = ["js", Date] | ["config", string];
+type GtagCommand =
+  | ["js", Date]
+  | [
+      "config",
+      string,
+      {
+        allow_google_signals: boolean;
+        allow_ad_personalization_signals: boolean;
+      },
+    ]
+  | ["consent", "update", { analytics_storage: "granted" | "denied" }];
 
 declare global {
   interface Window {
@@ -27,12 +37,19 @@ export const loadGoogleAnalytics = (): void => {
   if (!GA_MEASUREMENT_ID) return;
   // 一度止めたあとに再同意された場合に備えて、停止フラグを外す
   Reflect.set(window, DISABLE_FLAG, false);
-  if (loaded) return;
+  if (loaded) {
+    gtag("consent", "update", { analytics_storage: "granted" });
+    return;
+  }
   loaded = true;
 
   window.dataLayer = window.dataLayer || [];
   gtag("js", new Date());
-  gtag("config", GA_MEASUREMENT_ID);
+  // プラポリで「広告機能は使わない」と書いているので、管理画面の設定に関わらずコード側で止める
+  gtag("config", GA_MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
 
   const script = document.createElement("script");
   script.async = true;
@@ -50,6 +67,8 @@ const cookieDomainCandidates = (hostname: string): (string | null)[] => {
 export const stopGoogleAnalytics = (): void => {
   if (!GA_MEASUREMENT_ID) return;
   Reflect.set(window, DISABLE_FLAG, true);
+  // 読み込み済みの gtag.js が Cookie を書き直さないよう、同意状態も denied にする
+  if (loaded) gtag("consent", "update", { analytics_storage: "denied" });
 
   const expired = "expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
   const names = document.cookie
