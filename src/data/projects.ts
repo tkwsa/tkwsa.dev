@@ -23,4 +23,16 @@ export const PROJECTS: readonly Project[] = [
     url: "https://github.com/tkwsa/wanoiro",
     homepage: "https://wanoiro.tkwsa.dev",
   },
+  {
+    name: "tasuki",
+    description: "Slack workflows defined in YAML, with a web UI",
+    url: "https://github.com/tkwsa/tasuki",
+    homepage: "https://tasuki.tkwsa.dev",
+  },
+  {
+    name: "hotaru",
+    description: "Service-to-service traffic as flowing particles of light",
+    url: "https://github.com/tkwsa/hotaru",
+    homepage: "https://hotaru.tkwsa.dev",
+  },
 ];
