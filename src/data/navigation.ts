@@ -15,7 +15,7 @@ export const SECTIONS = {
   blog: {
     id: "blog",
     title: "Blog",
-    description: "Technical articles on Zenn (in Japanese)",
+    description: "Technical articles on Zenn (Japanese) and DEV (English)",
   },
   projects: {
     id: "projects",

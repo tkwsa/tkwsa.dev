@@ -11,7 +11,7 @@
 
 Source of [tkwsa.dev](https://tkwsa.dev), a personal site built with Astro and hosted on Cloudflare Pages.
 
-Blog posts are written in [tkwsa/engineering-blog](https://github.com/tkwsa/engineering-blog). Before each build, `scripts/fetch-content.mjs` fetches its `articles/` and the site lists them with links to Zenn.
+Blog posts are written in [tkwsa/engineering-blog](https://github.com/tkwsa/engineering-blog). Before each build, `scripts/fetch-content.mjs` fetches its `articles/` and the site lists them with links to Zenn. At build time the site also reads the public DEV API for posts on [DEV](https://dev.to/tkwsa) and lists them in the same Blog list; if the API fails, the build logs a warning and continues without them.
 
 ## Development
 
