@@ -11,17 +11,17 @@ const buttonClass =
   aria-label="Cookie consent"
   tabindex="-1"
   hidden
-  class="fixed inset-x-0 bottom-0 z-50 focus:outline-none border-t border-neutral-800 bg-neutral-900/95 px-5 py-4 backdrop-blur"
+  class="fixed inset-x-0 bottom-0 z-50 focus:outline-none border-t border-border bg-surface/95 px-5 py-4 backdrop-blur"
 >
   <div
     class="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
   >
-    <p class="text-sm text-neutral-400">
+    <p class="text-sm text-muted">
       This site uses Google Analytics cookies to understand how visitors use it.
       See the{" "}
       <a
         href="/privacy/"
-        class="text-neutral-300 underline underline-offset-4 transition-colors hover:text-neutral-100"
+        class="text-foreground underline underline-offset-4 transition-colors hover:text-accent"
       >
         Privacy Policy
       </a>
@@ -33,7 +33,7 @@ const buttonClass =
         data-cookie-consent="denied"
         class:list={[
           buttonClass,
-          "border border-neutral-700 text-neutral-300 hover:bg-neutral-800",
+          "border border-border text-foreground hover:bg-surface",
         ]}
       >
         Decline
@@ -43,7 +43,7 @@ const buttonClass =
         data-cookie-consent="granted"
         class:list={[
           buttonClass,
-          "bg-neutral-100 text-neutral-900 hover:bg-white",
+          "bg-accent text-on-accent hover:bg-accent/90",
         ]}
       >
         Accept
