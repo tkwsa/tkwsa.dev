@@ -31,7 +31,8 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     name: "hotaru",
-    description: "Service-to-service traffic as flowing particles of light",
+    description:
+      "Service-to-service communication as flowing particles of light",
     url: "https://github.com/tkwsa/hotaru",
     homepage: "https://hotaru.tkwsa.dev",
   },
