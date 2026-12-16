@@ -6,6 +6,10 @@ type PostListItem = {
   title: string;
   date: string;
   category?: string | undefined;
+  /** 掲載先（Zenn / DEV など）。日付の後ろに出す */
+  source?: string | undefined;
+  /** 項目ごとの言語。指定がなければ一覧の lang を使う */
+  lang?: string | undefined;
 };
 
 type Props = {
@@ -24,14 +28,15 @@ const { items, emptyMessage, lang } = Astro.props;
   ) : (
     <ul class="divide-y divide-border">
       {items.map((item) => (
-        <li class="py-5" lang={lang}>
+        <li class="py-5" lang={item.lang ?? lang}>
           <p class="text-sm text-comment">
             {item.date}
+            {item.source && ` · ${item.source}`}
             {item.category && ` · ${item.category}`}
           </p>
           <a
             href={item.href}
-            hreflang={lang}
+            hreflang={item.lang ?? lang}
             {...externalLinkAttrs(item.href)}
             class="mt-1 block font-semibold text-foreground hover:underline"
           >

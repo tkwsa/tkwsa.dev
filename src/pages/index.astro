@@ -9,14 +9,16 @@ import { PROJECTS } from "../data/projects";
 import { TALKS } from "../data/talks";
 import { USES } from "../data/uses";
 import BaseLayout from "../layouts/base-layout.astro";
-import { formatDate, getPublishedArticles } from "../lib/content";
+import { formatDate, getBlogPosts } from "../lib/content";
 import { externalLinkAttrs } from "../lib/links";
 
-const articles = (await getPublishedArticles()).map((article) => ({
-  href: article.url,
-  title: article.data.title,
-  date: formatDate(article.publishedAt),
-  category: article.data.topics[0],
+const posts = (await getBlogPosts()).map((post) => ({
+  href: post.url,
+  title: post.title,
+  date: formatDate(post.publishedAt),
+  category: post.tag,
+  source: post.source,
+  lang: post.lang,
 }));
 
 const talks = [...TALKS]
@@ -59,7 +61,7 @@ const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
   </section>
 
   <HomeSection section={SECTIONS.blog}>
-    <PostList items={articles} emptyMessage="No articles yet." lang="ja" />
+    <PostList items={posts} emptyMessage="No articles yet." />
   </HomeSection>
 
   <HomeSection section={SECTIONS.projects}>
