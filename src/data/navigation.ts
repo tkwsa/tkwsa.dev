@@ -22,6 +22,11 @@ export const SECTIONS = {
     title: "Projects",
     description: "Side projects, OSS, and developer tools",
   },
+  services: {
+    id: "services",
+    title: "Services",
+    description: "Things I run that you can open in a browser",
+  },
   talks: {
     id: "talks",
     title: "Talks",
