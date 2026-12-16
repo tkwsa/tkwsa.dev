@@ -52,7 +52,7 @@ export type BlogPost = {
   source: "Zenn" | "DEV";
   /** 記事の言語（Zenn は日本語、DEV は英語） */
   lang: "ja" | "en";
-  tag: string | undefined;
+  tags: readonly string[];
 };
 
 /** Zenn と DEV の公開済み記事を新しい順で返す */
@@ -68,7 +68,7 @@ export const getBlogPosts = async (): Promise<BlogPost[]> => {
       publishedAt: article.publishedAt,
       source: "Zenn",
       lang: "ja",
-      tag: article.data.topics[0],
+      tags: article.data.topics,
     }),
   );
   const devPosts = devArticles.map(
@@ -78,7 +78,7 @@ export const getBlogPosts = async (): Promise<BlogPost[]> => {
       publishedAt: article.publishedAt,
       source: "DEV",
       lang: "en",
-      tag: article.tags[0],
+      tags: article.tags,
     }),
   );
   return [...zennPosts, ...devPosts].sort(

@@ -18,7 +18,7 @@ const posts = (await getBlogPosts()).map((post) => ({
   href: post.url,
   title: post.title,
   date: formatDate(post.publishedAt),
-  category: post.tag,
+  category: post.tags[0],
   source: post.source,
   lang: post.lang,
 }));
