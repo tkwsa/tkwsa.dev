@@ -18,8 +18,7 @@ export const SERVICES: readonly Service[] = [
   },
   {
     name: "hotaru",
-    description:
-      "Service-to-service communication as flowing particles of light",
+    description: "Watch service traffic flow as light in a browser demo",
     url: "https://hotaru.tkwsa.dev",
   },
 ];
