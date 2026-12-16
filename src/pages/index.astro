@@ -2,10 +2,12 @@
 import HomeSection from "../components/home-section.astro";
 import PostList from "../components/post-list.astro";
 import ProjectCard from "../components/project-card.astro";
+import ServiceCard from "../components/service-card.astro";
 import TagList from "../components/tag-list.astro";
 import { SECTIONS } from "../data/navigation";
 import { PROFILE, PROFILE_LINKS } from "../data/profile";
 import { PROJECTS } from "../data/projects";
+import { SERVICES } from "../data/services";
 import { TALKS } from "../data/talks";
 import { USES } from "../data/uses";
 import BaseLayout from "../layouts/base-layout.astro";
@@ -67,6 +69,12 @@ const dotfiles = PROJECTS.find((project) => project.name === "dotfiles");
   <HomeSection section={SECTIONS.projects}>
     <div class="grid gap-3 sm:grid-cols-2">
       {PROJECTS.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </HomeSection>
+
+  <HomeSection section={SECTIONS.services}>
+    <div class="grid gap-3 sm:grid-cols-2">
+      {SERVICES.map((service) => <ServiceCard service={service} />)}
     </div>
   </HomeSection>
 

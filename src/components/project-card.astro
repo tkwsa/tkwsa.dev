@@ -8,10 +8,9 @@ type Props = {
 };
 
 const { project } = Astro.props;
-const homepageLabel = project.homepage?.replace(/^https?:\/\//, "");
 ---
 
-<!-- カード全体は GitHub へのリンク（名前リンクを after で全面に広げる）。homepage はその上に重ねて別リンクにする -->
+<!-- カード全体は GitHub へのリンク（名前リンクを after で全面に広げる）。公開しているサイトは Services に置く -->
 <div
   class="relative rounded-lg border border-border p-4 transition-colors hover:border-accent"
 >
@@ -26,15 +25,4 @@ const homepageLabel = project.homepage?.replace(/^https?:\/\//, "");
     </a>
   </p>
   <p class="mt-1 text-sm text-muted">{project.description}</p>
-  {
-    project.homepage && (
-      <a
-        href={project.homepage}
-        {...externalLinkAttrs(project.homepage)}
-        class="relative z-10 mt-2 inline-block text-sm text-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
-      >
-        {homepageLabel} <span aria-hidden="true">↗</span>
-      </a>
-    )
-  }
 </div>
