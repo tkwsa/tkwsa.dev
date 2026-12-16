@@ -15,22 +15,22 @@ const LINKS = {
 } as const;
 
 const linkClass =
-  "text-neutral-300 underline underline-offset-4 transition-colors hover:text-neutral-100";
-const headingClass = "mt-10 text-xl font-bold text-neutral-100";
+  "text-foreground underline underline-offset-4 transition-colors hover:text-accent";
+const headingClass = "mt-10 text-xl font-bold text-foreground";
 ---
 
 <BaseLayout
   title="Privacy Policy"
   description="How tkwsa.dev uses Google Analytics and cookies."
 >
-  <h1 class="text-3xl font-bold tracking-tight text-neutral-100">
+  <h1 class="text-3xl font-bold tracking-tight text-foreground">
     Privacy Policy
   </h1>
-  <p class="mt-2 text-sm text-neutral-500">
+  <p class="mt-2 text-sm text-comment">
     Last updated: <time datetime={LAST_UPDATED}>{LAST_UPDATED}</time>
   </p>
 
-  <div class="mt-8 space-y-4 text-sm leading-relaxed text-neutral-400">
+  <div class="mt-8 space-y-4 text-sm leading-relaxed text-muted">
     <p>
       This page explains what information is collected when you visit
       tkwsa.dev (the "Site") and how it is used. The Site is a personal
@@ -90,7 +90,7 @@ const headingClass = "mt-10 text-xl font-bold text-neutral-100";
             type="button"
             data-cookie-settings
             aria-controls="cookie-consent"
-            class="rounded-md border border-neutral-700 px-3 py-1.5 text-sm font-medium text-neutral-300 transition-colors hover:bg-neutral-800"
+            class="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
             Cookie settings
           </button>

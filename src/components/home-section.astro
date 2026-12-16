@@ -9,7 +9,7 @@ const { id, title, description } = Astro.props.section;
 ---
 
 <section class="mt-16" aria-labelledby={id}>
-  <h2 id={id} class="text-xl font-bold text-neutral-100">{title}</h2>
-  <p class="mt-1 mb-4 text-sm text-neutral-500">{description}</p>
+  <h2 id={id} class="text-xl font-bold text-foreground">{title}</h2>
+  <p class="mt-1 mb-4 text-sm text-comment">{description}</p>
   <slot />
 </section>

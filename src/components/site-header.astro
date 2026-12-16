@@ -5,9 +5,9 @@ import { externalLinkAttrs } from "../lib/links";
 import GithubIcon from "./github-icon.astro";
 ---
 
-<header class="flex items-center justify-between border-b border-neutral-800 pb-6">
-  <a href="/" class="text-2xl font-bold tracking-tight text-neutral-100">
-    tkwsa<span class="text-neutral-500">.dev</span>
+<header class="flex items-center justify-between border-b border-border pb-6">
+  <a href="/" class="text-2xl font-bold tracking-tight text-foreground">
+    tkwsa<span class="text-comment">.dev</span>
   </a>
   <nav aria-label="Main">
     <ul class="flex items-center gap-4 text-sm">
@@ -16,7 +16,7 @@ import GithubIcon from "./github-icon.astro";
           <li>
             <a
               href={item.href}
-              class="text-neutral-400 transition-colors hover:text-neutral-100"
+              class="text-muted transition-colors hover:text-accent"
             >
               {item.label}
             </a>
@@ -28,7 +28,7 @@ import GithubIcon from "./github-icon.astro";
           href={PROFILE.github.url}
           {...externalLinkAttrs(PROFILE.github.url)}
           aria-label={PROFILE.github.label}
-          class="text-neutral-400 transition-colors hover:text-neutral-100"
+          class="text-muted transition-colors hover:text-accent"
         >
           <GithubIcon />
         </a>
