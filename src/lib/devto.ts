@@ -1,7 +1,8 @@
 import { z } from "astro/zod";
+import { PROFILE } from "../data/profile";
 
-/** DEV Community のユーザー名。PROFILE.dev の URL と揃える */
-const DEV_USERNAME = "tkwsa";
+/** DEV Community のユーザー名。プロフィールのリンク（https://dev.to/{ユーザー名}）から取る */
+const DEV_USERNAME = new URL(PROFILE.dev.url).pathname.replaceAll("/", "");
 
 /** 公開 API の上限（1 ページ 1000 件）。それを超える数の記事は想定しない */
 const API_URL = `https://dev.to/api/articles?username=${DEV_USERNAME}&per_page=1000`;
@@ -10,9 +11,10 @@ const FETCH_TIMEOUT_MS = 10_000;
 
 const devArticleSchema = z.object({
   title: z.string(),
-  url: z.string().url(),
-  /** ISO 8601（UTC） */
-  published_at: z.string().datetime(),
+  // href にそのまま入れるので、DEV の https の URL だけ受ける
+  url: z.url({ protocol: /^https$/, hostname: /^dev\.to$/ }),
+  /** ISO 8601 */
+  published_at: z.iso.datetime({ offset: true }),
   tag_list: z.array(z.string()),
 });
 
@@ -31,13 +33,25 @@ const fetchDevArticles = async (): Promise<DevArticle[]> => {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const articles = z.array(devArticleSchema).parse(await response.json());
-    return articles.map((article) => ({
-      title: article.title,
-      url: article.url,
-      publishedAt: new Date(article.published_at),
-      tags: article.tag_list,
-    }));
+    const items = z.array(z.unknown()).parse(await response.json());
+    // 形式の合わない記事だけ落とす。1 件のせいで DEV の記事がまとめて消えないようにする
+    return items.flatMap((item, index) => {
+      const result = devArticleSchema.safeParse(item);
+      if (!result.success) {
+        console.warn(
+          `[devto] ${index} 件目の記事の形式が想定と違うので飛ばす: ${result.error.message}`,
+        );
+        return [];
+      }
+      return [
+        {
+          title: result.data.title,
+          url: result.data.url,
+          publishedAt: new Date(result.data.published_at),
+          tags: result.data.tag_list,
+        },
+      ];
+    });
   } catch (error) {
     // DEV が落ちていてもサイトの更新は止めない。DEV の記事は次のビルドで戻る
     console.warn(
